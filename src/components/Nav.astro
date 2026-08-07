@@ -1,0 +1,120 @@
+---
+const links = [
+  { label: 'Services', href: '#services' },
+  { label: 'Work', href: '#work' },
+  { label: 'Process', href: '#process' },
+  { label: 'About', href: '#about' },
+];
+---
+
+<header id="site-nav" class="fixed inset-x-0 top-0 z-50">
+  <nav class="wrap flex h-[4.5rem] items-center justify-between">
+    <!-- wordmark -->
+    <a href="#top" class="group flex items-center gap-2.5" aria-label="Maven Solutions — home">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect width="28" height="28" rx="6" class="fill-ink"></rect>
+        <polyline
+          points="7.5,20.5 7.5,8 14,15.5 20.5,8 20.5,20.5"
+          class="stroke-cobalt"
+          stroke-width="2.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"></polyline>
+      </svg>
+      <span class="font-display text-lg font-bold tracking-tight">maven<span class="text-cobalt">.</span></span>
+    </a>
+
+    <!-- desktop links -->
+    <div class="hidden items-center gap-8 md:flex">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-medium text-mist transition-colors duration-200 hover:text-ink"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="btn btn-cobalt hidden !py-2.5 !px-5 text-sm md:inline-flex">
+        Start a project
+      </a>
+
+      <!-- mobile menu button -->
+      <button
+        id="menu-btn"
+        class="burger -mr-1 p-2 text-ink md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- mobile menu overlay -->
+<div id="mobile-menu" class="mobile-menu md:hidden">
+  <div class="wrap flex h-full flex-col justify-center gap-2 pb-24">
+    {
+      links.map((link, i) => (
+        <a
+          href={link.href}
+          class="display py-2 text-4xl"
+          style={`--md: ${120 + i * 70}ms`}
+          data-menu-link
+        >
+          {link.label}
+        </a>
+      ))
+    }
+    <a
+      href="#contact"
+      class="display py-2 text-4xl text-cobalt"
+      style={`--md: ${120 + links.length * 70}ms`}
+      data-menu-link
+    >
+      Start a project
+    </a>
+
+    <p
+      class="mt-10 font-mono text-xs uppercase tracking-[0.16em] text-mist"
+      style="--md: 560ms; transition-delay: var(--md)"
+    >
+      Round Rock, TX · hello@mavensolutions.com
+    </p>
+  </div>
+</div>
+
+<script>
+  // Nav background on scroll
+  const nav = document.getElementById('site-nav');
+  const onScroll = () => {
+    nav?.classList.toggle('scrolled', window.scrollY > 24);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const root = document.documentElement;
+
+  const setMenu = (open: boolean) => {
+    root.classList.toggle('menu-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    menuBtn?.setAttribute('aria-expanded', String(open));
+    menuBtn?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+
+  menuBtn?.addEventListener('click', () => {
+    setMenu(!root.classList.contains('menu-open'));
+  });
+
+  document.querySelectorAll('[data-menu-link]').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+</script>

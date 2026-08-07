@@ -1,0 +1,32 @@
+---
+// TODO: swap for the real studio inbox when it exists
+const email = 'hello@mavensolutions.com';
+---
+
+<section id="contact" class="band-ink pb-28 md:pb-36">
+  <div class="wrap">
+    <div class="border-t border-bone/10 pt-20 text-center md:pt-28" data-reveal>
+      <p class="eyebrow justify-center">Start a project</p>
+      <h2 class="display mx-auto mt-6 max-w-3xl text-[clamp(2.5rem,6.5vw,4.5rem)]">
+        Have something in mind? <span class="text-peri">Let's build it.</span>
+      </h2>
+      <p class="mx-auto mt-6 max-w-md leading-relaxed text-bone/60">
+        Tell us about your business and what you're after. We'll reply within a
+        day with next steps and a straight answer on fit.
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a href={`mailto:${email}`} class="btn btn-bone">
+          {email}
+          <svg class="btn-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+
+      <p class="mt-8 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-bone/40">
+        Round Rock, Texas · Replies within 24 hours
+      </p>
+    </div>
+  </div>
+</section>

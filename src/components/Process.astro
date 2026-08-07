@@ -1,0 +1,58 @@
+---
+const steps = [
+  {
+    number: '01',
+    title: 'Discover',
+    description: 'A short call and a simple plan: goals, scope, timeline, and price. No surprises later.',
+    duration: 'Week 1',
+  },
+  {
+    number: '02',
+    title: 'Design',
+    description: 'Wireframes to polished screens. You see everything and sign off before we build.',
+    duration: 'Weeks 1–2',
+  },
+  {
+    number: '03',
+    title: 'Build',
+    description: 'Hand-coded, fast, and tested on real devices — not assembled from a template.',
+    duration: 'Weeks 2–4',
+  },
+  {
+    number: '04',
+    title: 'Launch & grow',
+    description: 'We deploy, then stick around: updates, SEO, and support whenever you need it.',
+    duration: 'Ongoing',
+  },
+];
+---
+
+<section id="process" class="py-24 md:py-32">
+  <div class="wrap">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">Process</p>
+      <h2 class="display mt-5 text-4xl md:text-5xl">
+        Four steps from first call to launch.
+      </h2>
+    </div>
+
+    <div class="mt-12 border-t border-line">
+      {
+        steps.map((step, i) => (
+          <div
+            class="group grid gap-3 border-b border-line py-8 transition-colors duration-300 hover:bg-card md:grid-cols-[5rem_1fr_2fr_auto] md:items-baseline md:gap-8 md:px-4"
+            data-reveal
+            style={`--rd: ${i * 80}ms`}
+          >
+            <span class="font-mono text-sm text-mist transition-colors duration-300 group-hover:text-cobalt">
+              {step.number}
+            </span>
+            <h3 class="display text-2xl font-bold tracking-tight">{step.title}</h3>
+            <p class="leading-relaxed text-mist">{step.description}</p>
+            <span class="chip justify-self-start md:justify-self-end">{step.duration}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

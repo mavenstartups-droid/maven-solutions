@@ -1,0 +1,28 @@
+---
+const items = [
+  'Web design',
+  'Development',
+  'Mobile apps',
+  'E-commerce',
+  'Branding',
+  'SEO',
+  'Hosting & care',
+];
+---
+
+<div class="ticker overflow-hidden border-y border-line py-3.5" aria-hidden="true">
+  <div class="ticker-track">
+    {
+      [0, 1].map(() => (
+        <div class="flex shrink-0 items-center">
+          {items.map((item) => (
+            <span class="flex items-center font-mono text-xs uppercase tracking-[0.18em] text-mist">
+              <span class="px-6">{item}</span>
+              <span class="text-cobalt">/</span>
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>

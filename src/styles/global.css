@@ -1,0 +1,420 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Maven Solutions — design tokens
+   Edit colors + fonts here and the whole site follows.
+------------------------------------------------------------------- */
+@theme {
+  /* palette */
+  --color-paper: #f7f6f3;   /* page background */
+  --color-card: #ffffff;    /* raised surfaces on light */
+  --color-ink: #14161d;     /* dark bands + headings */
+  --color-mist: #666a75;    /* muted text on light */
+  --color-line: #e5e4de;    /* hairlines on light */
+  --color-cobalt: #2438f0;  /* primary accent */
+  --color-cobalt-deep: #1b2bcb;
+  --color-ice: #eef1fe;     /* cobalt tint — chips, covers */
+  --color-bone: #f1f0eb;    /* text on dark */
+  --color-peri: #a0adff;    /* accent on dark */
+
+  /* type */
+  --font-display: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* motion */
+  --ease-swift: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem; /* keep anchored sections clear of the fixed nav */
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-cobalt);
+  color: var(--color-bone);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.band-ink :focus-visible {
+  outline-color: var(--color-peri);
+}
+
+/* shared page gutter */
+.wrap {
+  margin-inline: auto;
+  width: min(100% - 2.5rem, 72rem);
+}
+@media (min-width: 768px) {
+  .wrap {
+    width: min(100% - 5rem, 72rem);
+  }
+}
+
+/* dark sections */
+.band-ink {
+  background-color: var(--color-ink);
+  color: var(--color-bone);
+}
+
+/* ------------------------------------------------------------------
+   Type helpers
+------------------------------------------------------------------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* mono eyebrow labels — part of the drafting identity */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-mist);
+}
+.eyebrow::before {
+  content: "";
+  width: 1.25rem;
+  height: 1px;
+  background: var(--color-cobalt);
+}
+.band-ink .eyebrow {
+  color: color-mix(in srgb, var(--color-bone) 60%, transparent);
+}
+.band-ink .eyebrow::before {
+  background: var(--color-peri);
+}
+
+/* ------------------------------------------------------------------
+   Buttons
+------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  transition:
+    transform 0.35s var(--ease-swift),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.35s var(--ease-swift);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn .btn-arrow {
+  transition: transform 0.35s var(--ease-swift);
+}
+.btn:hover .btn-arrow {
+  transform: translateX(3px);
+}
+
+.btn-cobalt {
+  background: var(--color-cobalt);
+  color: #fff;
+}
+.btn-cobalt:hover {
+  background: var(--color-cobalt-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -14px rgb(36 56 240 / 0.55);
+}
+
+.btn-ghost {
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+  background: transparent;
+}
+.btn-ghost:hover {
+  border-color: var(--color-ink);
+  transform: translateY(-2px);
+}
+
+.btn-bone {
+  background: var(--color-bone);
+  color: var(--color-ink);
+}
+.btn-bone:hover {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.45);
+}
+
+/* ------------------------------------------------------------------
+   Cards + chips
+------------------------------------------------------------------- */
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  transition:
+    transform 0.45s var(--ease-swift),
+    border-color 0.3s ease,
+    box-shadow 0.45s var(--ease-swift);
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--color-cobalt) 35%, var(--color-line));
+  box-shadow: 0 24px 48px -28px rgb(20 22 29 / 0.22);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--color-mist);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  padding: 0.28rem 0.65rem;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------
+   Signature: drafting grid + registration marks
+------------------------------------------------------------------- */
+.draft-grid {
+  background-image:
+    linear-gradient(to right, rgb(36 56 240 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(36 56 240 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 75%);
+}
+
+.reg-mark {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: color-mix(in srgb, var(--color-cobalt) 45%, transparent);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* small "dimension line" under the accent word in the hero */
+.dim-line {
+  position: relative;
+  display: block;
+  height: 1px;
+  background: var(--color-cobalt);
+  transform-origin: left;
+}
+.dim-line::before,
+.dim-line::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 7px;
+  background: var(--color-cobalt);
+}
+.dim-line::before {
+  left: 0;
+}
+.dim-line::after {
+  right: 0;
+}
+
+/* ------------------------------------------------------------------
+   Motion: page-load intro + scroll reveals
+------------------------------------------------------------------- */
+@keyframes intro-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+.intro {
+  animation: intro-up 0.9s var(--ease-swift) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.intro-draw {
+  animation: draw-x 0.8s var(--ease-swift) both;
+  animation-delay: var(--d, 0ms);
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(4px);
+  transition:
+    opacity 0.8s var(--ease-swift),
+    transform 0.8s var(--ease-swift),
+    filter 0.8s var(--ease-swift);
+  transition-delay: var(--rd, 0ms);
+}
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* status dot pulse (hero spec card) */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(36 56 240 / 0.45);
+  }
+  60% {
+    box-shadow: 0 0 0 6px rgb(36 56 240 / 0);
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 2.2s ease-out infinite;
+}
+
+/* ------------------------------------------------------------------
+   Ticker
+------------------------------------------------------------------- */
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 30s linear infinite;
+}
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* ------------------------------------------------------------------
+   Nav states (toggled from Nav.astro)
+------------------------------------------------------------------- */
+#site-nav {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    backdrop-filter 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+#site-nav.scrolled {
+  background: color-mix(in srgb, var(--color-paper) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--color-line);
+}
+
+/* mobile menu */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--color-paper) 96%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.menu-open .mobile-menu {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mobile-menu a {
+  transform: translateY(14px);
+  opacity: 0;
+  transition:
+    transform 0.5s var(--ease-swift),
+    opacity 0.5s var(--ease-swift);
+  transition-delay: var(--md, 0ms);
+}
+.menu-open .mobile-menu a {
+  transform: translateY(0);
+  opacity: 1;
+}
+.menu-open body {
+  overflow: hidden;
+}
+
+/* burger icon → X */
+.burger span {
+  display: block;
+  width: 1.35rem;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.3s var(--ease-swift), opacity 0.3s ease;
+}
+.burger span + span {
+  margin-top: 5px;
+}
+.menu-open .burger span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+.menu-open .burger span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+/* ------------------------------------------------------------------
+   Accessibility: reduced motion
+------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .intro,
+  .intro-draw,
+  .pulse-dot {
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .ticker-track {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,120 @@
+---
+const proofs = [
+  {
+    title: 'Fast by default',
+    description: 'Built to score 95+ on Google\u2019s performance tests. Speed is a feature your customers feel.',
+  },
+  {
+    title: 'Design that sells',
+    description: 'Every page has one job: turning visitors into customers. Looks are just the start.',
+  },
+  {
+    title: 'A real partner',
+    description: 'A direct line to the people doing the work. Quick answers, no ticket queues.',
+  },
+];
+
+// TODO: adjust these numbers to whatever Maven can honestly claim right now.
+const stats = [
+  { value: 12, suffix: '+', label: 'Projects shipped' },
+  { value: 98, suffix: '', label: 'Avg. performance score' },
+  { value: 24, prefix: '<', suffix: 'h', label: 'Response time' },
+];
+---
+
+<section id="about" class="band-ink py-24 md:py-32">
+  <div class="wrap">
+    <div class="grid gap-14 lg:grid-cols-[1fr_1.1fr]">
+      <!-- left: statement -->
+      <div data-reveal>
+        <p class="eyebrow">Why Maven</p>
+        <h2 class="display mt-5 text-4xl md:text-5xl">
+          A small studio with <span class="text-peri">high standards</span>.
+        </h2>
+        <p class="mt-6 max-w-md leading-relaxed text-bone/60">
+          You talk directly to the people designing and building your project.
+          Fewer layers means faster answers, tighter work, and a site you're
+          actually proud to send people to.
+        </p>
+      </div>
+
+      <!-- right: proof points -->
+      <div class="space-y-4">
+        {
+          proofs.map((proof, i) => (
+            <div
+              class="rounded-2xl border border-bone/10 p-6 transition-colors duration-300 hover:border-peri/40 md:p-7"
+              data-reveal
+              style={`--rd: ${i * 90}ms`}
+            >
+              <h3 class="display flex items-center gap-3 text-xl font-bold tracking-tight">
+                <span class="h-1.5 w-1.5 rounded-full bg-peri" aria-hidden="true" />
+                {proof.title}
+              </h3>
+              <p class="mt-2.5 leading-relaxed text-bone/60">{proof.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- stats -->
+    <div class="mt-16 grid gap-8 border-t border-bone/10 pt-12 sm:grid-cols-3" data-reveal>
+      {
+        stats.map((stat) => (
+          <div>
+            <p class="display text-4xl font-bold md:text-5xl">
+              {stat.prefix && <span>{stat.prefix}</span>}
+              <span data-counter={stat.value}>0</span>{stat.suffix}
+            </p>
+            <p class="mt-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-bone/50">{stat.label}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  // Count-up animation for [data-counter] elements when they scroll into view
+  const counters = document.querySelectorAll<HTMLElement>('[data-counter]');
+
+  const easeOutExpo = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+  const animate = (el: HTMLElement) => {
+    const target = parseFloat(el.dataset.counter ?? '0');
+    const duration = 1400;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      el.textContent = String(Math.round(target * easeOutExpo(progress)));
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+
+    requestAnimationFrame(tick);
+  };
+
+  if (counters.length > 0) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            if (reduced) {
+              el.textContent = el.dataset.counter ?? '0';
+            } else {
+              animate(el);
+            }
+            io.unobserve(el);
+          }
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    counters.forEach((el) => io.observe(el));
+  }
+</script>

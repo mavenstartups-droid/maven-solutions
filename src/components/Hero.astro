@@ -1,0 +1,81 @@
+---
+const specs = [
+  { key: 'Location', value: 'Round Rock, TX' },
+  { key: 'Response', value: 'Within 24 hours' },
+  { key: 'Build', value: 'Custom, hand-coded' },
+  { key: 'Handoff', value: 'Yours, fully owned' },
+];
+---
+
+<section id="top" class="relative overflow-hidden pt-40 pb-20 md:pt-48 md:pb-28">
+  <!-- drafting grid backdrop -->
+  <div class="draft-grid absolute inset-0 -z-10" aria-hidden="true"></div>
+  <span class="reg-mark left-[8%] top-32 hidden lg:block" aria-hidden="true">+</span>
+  <span class="reg-mark bottom-24 right-[10%] hidden lg:block" aria-hidden="true">+</span>
+
+  <div class="wrap grid items-center gap-14 lg:grid-cols-[1.2fr_0.8fr]">
+    <!-- left: statement -->
+    <div>
+      <p class="eyebrow intro" style="--d: 0ms">Web &amp; app studio · Round Rock, TX</p>
+
+      <h1 class="display mt-6 text-[clamp(2.9rem,7.5vw,5.5rem)]">
+        <span class="intro block" style="--d: 90ms">Websites built</span>
+        <span class="intro block" style="--d: 180ms">
+          with <span class="relative inline-block text-cobalt">
+            intent<span class="dim-line intro-draw absolute -bottom-2 left-0 w-full" style="--d: 700ms"></span>
+          </span>.
+        </span>
+      </h1>
+
+      <p class="intro mt-7 max-w-xl text-lg leading-relaxed text-mist" style="--d: 280ms">
+        Maven Solutions designs and builds fast, custom websites and apps for
+        businesses that want to stand out. No templates, no bloat — just careful
+        work that wins customers.
+      </p>
+
+      <div class="intro mt-9 flex flex-wrap items-center gap-4" style="--d: 380ms">
+        <a href="#contact" class="btn btn-cobalt">
+          Start a project
+          <svg class="btn-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <a href="#work" class="btn btn-ghost">See the work</a>
+      </div>
+    </div>
+
+    <!-- right: spec card -->
+    <aside class="intro" style="--d: 480ms" aria-label="Studio status">
+      <div class="card p-6 md:p-7">
+        <div class="flex items-center justify-between border-b border-line pb-4">
+          <span class="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-mist">Status</span>
+          <span class="flex items-center gap-2 font-mono text-[0.72rem] font-medium text-cobalt">
+            <span class="pulse-dot h-1.5 w-1.5 rounded-full bg-cobalt"></span>
+            Taking new projects
+          </span>
+        </div>
+
+        <dl class="mt-4 space-y-3.5">
+          {
+            specs.map((spec) => (
+              <div class="flex items-baseline justify-between gap-4">
+                <dt class="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-mist">{spec.key}</dt>
+                <dd class="text-right text-sm font-medium">{spec.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <a
+          href="#contact"
+          class="group mt-6 flex items-center justify-between rounded-xl bg-ice px-4 py-3.5 text-sm font-semibold text-cobalt transition-colors duration-200 hover:bg-cobalt hover:text-white"
+        >
+          Get a free quote
+          <svg class="transition-transform duration-300 group-hover:translate-x-0.5" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>

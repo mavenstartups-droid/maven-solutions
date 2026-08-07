@@ -1,0 +1,122 @@
+---
+// TODO: Replace these placeholder projects with real Maven work.
+// Each entry just needs a name, category, year, and a cover —
+// swap the wireframe SVGs for real screenshots (<img>) whenever ready.
+const projects = [
+  {
+    name: 'Ember & Oak',
+    category: 'Restaurant · Website',
+    year: '2026',
+  },
+  {
+    name: 'Northline Fitness',
+    category: 'Gym · Web app',
+    year: '2025',
+  },
+  {
+    name: 'Bloom Dental',
+    category: 'Healthcare · Brand & site',
+    year: '2025',
+  },
+];
+---
+
+<section id="work" class="py-24 md:py-32">
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+      <div class="max-w-xl">
+        <p class="eyebrow">Selected work</p>
+        <h2 class="display mt-5 text-4xl md:text-5xl">Recent builds.</h2>
+      </div>
+      <p class="max-w-xs text-sm leading-relaxed text-mist">
+        A few projects from the studio. Every build ships fast, responsive, and
+        ready to grow.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        projects.map((project, i) => (
+          <a href="#contact" class="group block" data-reveal style={`--rd: ${i * 100}ms`}>
+            <div class="card relative aspect-[4/3] overflow-hidden !rounded-2xl bg-ice p-0">
+              <!-- wireframe cover art — replace with a real screenshot later -->
+              <div class="absolute inset-0 grid place-items-center text-cobalt transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.03]">
+                {i === 0 && (
+                  <svg viewBox="0 0 400 300" class="h-full w-full" fill="none" aria-hidden="true">
+                    <rect x="60" y="42" width="280" height="216" rx="10" stroke="currentColor" stroke-opacity="0.5" fill="white" />
+                    <circle cx="78" cy="58" r="3" fill="currentColor" fill-opacity="0.4" />
+                    <circle cx="90" cy="58" r="3" fill="currentColor" fill-opacity="0.4" />
+                    <circle cx="102" cy="58" r="3" fill="currentColor" fill-opacity="0.4" />
+                    <line x1="60" y1="72" x2="340" y2="72" stroke="currentColor" stroke-opacity="0.25" />
+                    <rect x="84" y="98" width="120" height="12" rx="6" fill="currentColor" fill-opacity="0.7" />
+                    <rect x="84" y="118" width="90" height="12" rx="6" fill="currentColor" fill-opacity="0.7" />
+                    <rect x="84" y="144" width="110" height="6" rx="3" fill="currentColor" fill-opacity="0.2" />
+                    <rect x="84" y="156" width="84" height="6" rx="3" fill="currentColor" fill-opacity="0.2" />
+                    <rect x="84" y="180" width="76" height="22" rx="11" fill="currentColor" />
+                    <rect x="228" y="98" width="88" height="104" rx="8" stroke="currentColor" stroke-opacity="0.5" />
+                    <path d="M228 178l26-26 20 18 18-14 24 22" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" />
+                    <circle cx="292" cy="122" r="8" stroke="currentColor" stroke-opacity="0.5" />
+                    <rect x="84" y="222" width="232" height="18" rx="4" fill="currentColor" fill-opacity="0.08" />
+                  </svg>
+                )}
+                {i === 1 && (
+                  <svg viewBox="0 0 400 300" class="h-full w-full" fill="none" aria-hidden="true">
+                    <rect x="60" y="42" width="280" height="216" rx="10" stroke="currentColor" stroke-opacity="0.5" fill="white" />
+                    <rect x="60" y="42" width="64" height="216" rx="10" fill="currentColor" fill-opacity="0.08" />
+                    <rect x="74" y="66" width="36" height="7" rx="3.5" fill="currentColor" fill-opacity="0.6" />
+                    <rect x="74" y="88" width="36" height="5" rx="2.5" fill="currentColor" fill-opacity="0.25" />
+                    <rect x="74" y="102" width="36" height="5" rx="2.5" fill="currentColor" fill-opacity="0.25" />
+                    <rect x="74" y="116" width="36" height="5" rx="2.5" fill="currentColor" fill-opacity="0.25" />
+                    <rect x="140" y="66" width="86" height="52" rx="8" stroke="currentColor" stroke-opacity="0.5" />
+                    <rect x="238" y="66" width="86" height="52" rx="8" stroke="currentColor" stroke-opacity="0.5" />
+                    <rect x="152" y="80" width="40" height="9" rx="4.5" fill="currentColor" fill-opacity="0.7" />
+                    <rect x="250" y="80" width="40" height="9" rx="4.5" fill="currentColor" fill-opacity="0.7" />
+                    <rect x="152" y="97" width="26" height="5" rx="2.5" fill="currentColor" fill-opacity="0.25" />
+                    <rect x="250" y="97" width="26" height="5" rx="2.5" fill="currentColor" fill-opacity="0.25" />
+                    <rect x="140" y="134" width="184" height="104" rx="8" stroke="currentColor" stroke-opacity="0.5" />
+                    <path d="M156 216l32-34 28 20 34-42 30 24 28-30" stroke="currentColor" stroke-width="2" />
+                    <circle cx="188" cy="182" r="3" fill="currentColor" />
+                    <circle cx="250" cy="160" r="3" fill="currentColor" />
+                    <circle cx="308" cy="154" r="3" fill="currentColor" />
+                  </svg>
+                )}
+                {i === 2 && (
+                  <svg viewBox="0 0 400 300" class="h-full w-full" fill="none" aria-hidden="true">
+                    <rect x="60" y="42" width="280" height="216" rx="10" stroke="currentColor" stroke-opacity="0.5" fill="white" />
+                    <circle cx="128" cy="118" r="34" stroke="currentColor" stroke-width="2" />
+                    <path d="M128 96c8 8 8 36 0 44-8-8-8-36 0-44z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" />
+                    <rect x="96" y="170" width="64" height="9" rx="4.5" fill="currentColor" fill-opacity="0.7" />
+                    <rect x="104" y="188" width="48" height="5" rx="2.5" fill="currentColor" fill-opacity="0.25" />
+                    <line x1="200" y1="66" x2="200" y2="234" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="4 6" />
+                    <rect x="222" y="70" width="96" height="44" rx="8" stroke="currentColor" stroke-opacity="0.5" />
+                    <rect x="222" y="126" width="96" height="44" rx="8" stroke="currentColor" stroke-opacity="0.5" />
+                    <rect x="222" y="182" width="96" height="44" rx="8" stroke="currentColor" stroke-opacity="0.5" />
+                    <rect x="234" y="84" width="44" height="7" rx="3.5" fill="currentColor" fill-opacity="0.6" />
+                    <rect x="234" y="140" width="44" height="7" rx="3.5" fill="currentColor" fill-opacity="0.6" />
+                    <rect x="234" y="196" width="44" height="7" rx="3.5" fill="currentColor" fill-opacity="0.6" />
+                    <rect x="234" y="97" width="60" height="5" rx="2.5" fill="currentColor" fill-opacity="0.25" />
+                    <rect x="234" y="153" width="60" height="5" rx="2.5" fill="currentColor" fill-opacity="0.25" />
+                    <rect x="234" y="209" width="60" height="5" rx="2.5" fill="currentColor" fill-opacity="0.25" />
+                  </svg>
+                )}
+              </div>
+
+              <!-- hover arrow chip -->
+              <span class="absolute right-4 top-4 grid h-9 w-9 translate-y-1 place-items-center rounded-full bg-ink text-bone opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+            </div>
+
+            <div class="mt-4 flex items-baseline justify-between gap-4">
+              <h3 class="display text-xl font-bold tracking-tight">{project.name}</h3>
+              <span class="font-mono text-xs text-mist">{project.year}</span>
+            </div>
+            <p class="mt-1 text-sm text-mist">{project.category}</p>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
